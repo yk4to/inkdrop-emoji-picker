@@ -4,7 +4,7 @@
 
 ![version](https://inkdrop-plugin-badge.vercel.app/api/version/emoji-picker) ![downloads](https://inkdrop-plugin-badge.vercel.app/api/downloads/emoji-picker) ![license](https://img.shields.io/github/license/yk4to/inkdrop-emoji-picker?style=plastic)
 
-![](media/ss.png)
+<img src="media/ss.png" alt="Emoji picker" width="488">
 
 This plugin adds an emoji picker next to the status of a note. The emoji you pick is saved in the front matter:
 
