@@ -39,11 +39,13 @@ export function EmojiDropdown(props: EditorMetaProps) {
   const menuId = useId()
   const menuRef = useRef<HTMLDivElement>(null)
   const [openCount, setOpenCount] = useState(0)
+  const [isRemovable, setIsRemovable] = useState(false)
   const emoji = useMemo(() => readEmoji(editingNote.body), [editingNote.body])
 
   const select = (value: string | undefined) => {
-    menuRef.current?.hidePopover()
     applyEmoji(value)
+    // Updating the note can block a few frames, so start the closing animation after it
+    requestAnimationFrame(() => menuRef.current?.hidePopover())
   }
 
   return (
@@ -64,12 +66,14 @@ export function EmojiDropdown(props: EditorMetaProps) {
         popover="auto"
         className="emoji-picker-menu menu visible"
         onToggle={e => {
-          if (e.newState === 'open') setOpenCount(count => count + 1)
+          if (e.newState !== 'open') return
+          setOpenCount(count => count + 1)
+          setIsRemovable(!!emoji)
         }}
       >
-        {/* Reset on open, not on close, to keep the content during the closing animation */}
+        {/* Updated on open only, to keep the content during the closing animation */}
         {openCount > 0 && <EmojiMenu key={openCount} onSelect={select} />}
-        {emoji && (
+        {isRemovable && (
           <button type="button" className="item" onClick={() => select(undefined)}>
             Remove emoji
           </button>
