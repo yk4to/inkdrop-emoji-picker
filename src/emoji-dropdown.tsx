@@ -38,7 +38,7 @@ export function EmojiDropdown(props: EditorMetaProps) {
 
   const menuId = useId()
   const menuRef = useRef<HTMLDivElement>(null)
-  const [isOpen, setIsOpen] = useState(false)
+  const [openCount, setOpenCount] = useState(0)
   const emoji = useMemo(() => readEmoji(editingNote.body), [editingNote.body])
 
   const select = (value: string | undefined) => {
@@ -63,9 +63,12 @@ export function EmojiDropdown(props: EditorMetaProps) {
         id={menuId}
         popover="auto"
         className="emoji-picker-menu menu visible"
-        onToggle={e => setIsOpen(e.newState === 'open')}
+        onToggle={e => {
+          if (e.newState === 'open') setOpenCount(count => count + 1)
+        }}
       >
-        {isOpen && <EmojiMenu onSelect={select} />}
+        {/* Reset on open, not on close, to keep the content during the closing animation */}
+        {openCount > 0 && <EmojiMenu key={openCount} onSelect={select} />}
         {emoji && (
           <button type="button" className="item" onClick={() => select(undefined)}>
             Remove emoji

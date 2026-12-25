@@ -9,19 +9,22 @@ const SIZE = 16
 let supported: EmojiData['emojis'] | undefined
 
 export function loadEmojiData(): EmojiData {
-  supported ??= filterSupported(source.emojis)
-
+  const emojis = getSupportedEmojis()
   const frequent = getFrequentEmojis().flatMap(value => {
-    const found = supported!.find(({ emoji }) => emoji === value)
+    const found = emojis.find(({ emoji }) => emoji === value)
     return found ? [{ ...found, category: FREQUENT_CATEGORY }] : []
   })
-  if (frequent.length === 0) return { ...source, emojis: supported }
+  if (frequent.length === 0) return { ...source, emojis }
 
   return {
     ...source,
-    emojis: [...frequent, ...supported],
+    emojis: [...frequent, ...emojis],
     categories: [{ index: FREQUENT_CATEGORY, label: 'Frequently used' }, ...source.categories]
   }
+}
+
+export function getSupportedEmojis() {
+  return (supported ??= filterSupported(source.emojis))
 }
 
 function filterSupported(emojis: EmojiData['emojis']) {
