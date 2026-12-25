@@ -1,0 +1,36 @@
+.emoji-picker {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+}
+
+.emoji-picker-button.ui.dropdown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.emoji-picker-popover {
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline;
+  margin: 4px 0;
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+
+  > .ui.button {
+    width: 100%;
+    margin: 4px 0 0;
+  }
+}
