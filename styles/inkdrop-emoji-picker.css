@@ -1,0 +1,108 @@
+.emoji-picker.ui.dropdown {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+
+  .emoji-picker-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .default.text {
+    color: var(--dropdown-default-text-color, #bfbfbfde);
+  }
+
+  .emoji-picker-menu {
+    position: fixed;
+    inset: auto;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+    max-height: none;
+    overflow: hidden;
+
+    &:not(:popover-open) {
+      display: none;
+      height: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      interpolate-size: allow-keywords;
+      transition:
+        height 0.2s,
+        display 0.2s allow-discrete,
+        overlay 0.2s allow-discrete;
+
+      @starting-style {
+        height: 0;
+      }
+    }
+
+    > .item {
+      width: 100%;
+      border-top: var(--dropdown-menu-divider-border, 1px solid #2224261a);
+      background: none;
+      font-family: inherit;
+
+      &:hover {
+        background: var(--dropdown-hovered-item-background, #0000000d);
+      }
+    }
+  }
+
+  .dropdown-search {
+    display: flex;
+  }
+
+  .emoji-picker-viewport {
+    height: 280px;
+  }
+
+  .emoji-picker-category {
+    box-sizing: border-box;
+    padding: 0.75rem 1.14286rem 0.4rem;
+    color: var(--dropdown-menu-header-color, #000000d9);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  [frimousse-row] {
+    padding: 0 0.6rem;
+  }
+
+  .emoji-picker-emoji {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    font-size: 20px;
+    line-height: 32px;
+    cursor: pointer;
+
+    &[data-active] {
+      background: var(--dropdown-hovered-item-background, #0000000d);
+    }
+  }
+
+  .emoji-picker-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dropdown-menu-message-color, #0006);
+  }
+}
