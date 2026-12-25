@@ -8,18 +8,21 @@ importers:
 
   .:
     devDependencies:
-      '@emoji-mart/data':
-        specifier: ^1.2.1
-        version: 1.2.1
       '@inkdropapp/types':
         specifier: ^0.3.1
         version: 0.3.1
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
-      emoji-mart:
-        specifier: ^5.6.0
-        version: 5.6.0
+      emojibase:
+        specifier: ^18.0.0
+        version: 18.0.0
+      emojibase-data:
+        specifier: ^18.0.0
+        version: 18.0.0(emojibase@18.0.0)
+      frimousse:
+        specifier: ^0.4.0
+        version: 0.4.0(react@19.3.1)(typescript@7.1.2)
       inkdrop-model:
         specifier: ^3.0.1
         version: 3.0.1
@@ -58,9 +61,6 @@ packages:
 
   '@codemirror/view@6.44.5':
     resolution: {integrity: sha512-mFVeR1A4126S6l/N6kaCLENrbXu3JhLRC1ClR62l1vG8YtS8ACL5YM3WGvIM7SBezmFcrNvBVB+rnThHNM5iJQ==}
-
-  '@emoji-mart/data@1.2.1':
-    resolution: {integrity: sha512-no2pQMWiBy6gpBEiqGeU77/bFejDqUTRY7KX+0+iur13op3bqUsXdnwoZs6Xb1zbv0gAj5VvS1PWoUUckSr5Dw==}
 
   '@inkdropapp/types@0.3.1':
     resolution: {integrity: sha512-UvUH2ittImIsSJErO42rI7ZrFmB9UaDVvFgvWCb1u9ylnCUglibawVIObXFiSg9JAsFS1c64L4GAo42Ncmt3Xw==}
@@ -617,8 +617,14 @@ packages:
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
 
-  emoji-mart@5.6.0:
-    resolution: {integrity: sha512-eJp3QRe79pjwa+duv+n7+5YsNhRcMl812EcFVwrnRvYKoNPoQb5qxU8DG6Bgwji0akHdp6D4Ln6tYLG58MFSow==}
+  emojibase-data@18.0.0:
+    resolution: {integrity: sha512-TPPRRYv2zPd0jKI+pTpMquwWNZXYAsC3IVsCMeg2X8y8fEzKwOks4/5bz0YavF5r6d71aGPpb6oDnUEwSLLMoA==}
+    peerDependencies:
+      emojibase: '*'
+
+  emojibase@18.0.0:
+    resolution: {integrity: sha512-5PG+EEt5zQ9qvqdHZw61+T9iz96g+r621QS/w8jEzPg+3mjzAdjl8LPLc+e9ABv/yboNfMwEair7aK9qKnwAbQ==}
+    engines: {node: '>=20.0.0'}
 
   empathic@2.1.0:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
@@ -631,6 +637,15 @@ packages:
       picomatch: ^3 || ^4
     peerDependenciesMeta:
       picomatch:
+        optional: true
+
+  frimousse@0.4.0:
+    resolution: {integrity: sha512-wA/1Xt9UTk51wYNpy+EvHKPUA4jdm4NuEFzSNNZxqT0Nxrj4RFwYByjRMuaq4qSLOco/ikDCpLKesB8W1w2q+Q==}
+    peerDependencies:
+      react: ^18 || ^19
+      typescript: '>=5.1.0'
+    peerDependenciesMeta:
+      typescript:
         optional: true
 
   get-tsconfig@5.0.0-beta.7:
@@ -716,6 +731,10 @@ packages:
 
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
+
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
+    engines: {node: '>=0.10.0'}
 
   redux@5.0.1:
     resolution: {integrity: sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==}
@@ -866,8 +885,6 @@ snapshots:
       crelt: 1.0.7
       style-mod: 4.1.5
       w3c-keyname: 2.2.8
-
-  '@emoji-mart/data@1.2.1': {}
 
   '@inkdropapp/types@0.3.1':
     dependencies:
@@ -1171,13 +1188,23 @@ snapshots:
 
   defu@6.1.7: {}
 
-  emoji-mart@5.6.0: {}
+  emojibase-data@18.0.0(emojibase@18.0.0):
+    dependencies:
+      emojibase: 18.0.0
+
+  emojibase@18.0.0: {}
 
   empathic@2.1.0: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  frimousse@0.4.0(react@19.3.1)(typescript@7.1.2):
+    dependencies:
+      react: 19.3.1
+    optionalDependencies:
+      typescript: 7.1.2
 
   get-tsconfig@5.0.0-beta.7:
     dependencies:
@@ -1263,6 +1290,8 @@ snapshots:
   picomatch@4.0.7: {}
 
   quansync@1.0.0: {}
+
+  react@19.3.1: {}
 
   redux@5.0.1: {}
 
