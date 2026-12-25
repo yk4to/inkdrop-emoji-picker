@@ -7,6 +7,8 @@ const REGIONAL_FLAG_SUBGROUPS = messages.subgroups
   .filter(({ key }) => key === 'country-flag' || key === 'subdivision-flag')
   .map(({ order }) => order)
 
+const SKIN_TONES = ['light', 'medium-light', 'medium', 'medium-dark', 'dark']
+
 /** Bundles only the parts of the Emojibase data that the picker uses. */
 function emojiData() {
   const id = 'virtual:emoji-data'
@@ -14,13 +16,20 @@ function emojiData() {
     locale: 'en',
     emojis: emojis
       .filter(({ group }) => group !== undefined && group !== COMPONENT_GROUP)
-      .map(({ emoji, group, label, version, tags = [], subgroup }) => ({
+      .map(({ emoji, group, label, version, tags = [], subgroup, skins }) => ({
         emoji,
         category: group,
         label,
         version,
         tags,
-        ...(REGIONAL_FLAG_SUBGROUPS.includes(subgroup!) && { countryFlag: true })
+        ...(REGIONAL_FLAG_SUBGROUPS.includes(subgroup!) && { countryFlag: true }),
+        ...(skins && {
+          skins: Object.fromEntries(
+            skins.flatMap(skin =>
+              typeof skin.tone === 'number' ? [[SKIN_TONES[skin.tone - 1], skin.emoji]] : []
+            )
+          )
+        })
       })),
     categories: messages.groups
       .filter(({ order }) => order !== COMPONENT_GROUP)

@@ -1,7 +1,8 @@
 import {
   EmojiPicker,
   type EmojiPickerListCategoryHeaderProps,
-  type EmojiPickerListEmojiProps
+  type EmojiPickerListEmojiProps,
+  type SkinTone
 } from 'frimousse'
 import { useState } from 'react'
 
@@ -31,7 +32,9 @@ const components = { CategoryHeader, Emoji }
 // StreamlineIcon comes from Inkdrop's component registry; it is not created in render.
 /* oxlint-disable react/static-components */
 export function EmojiMenu({ onSelect }: { onSelect: (emoji: string) => void }) {
-  const StreamlineIcon = getEnv().components.getComponentClass('StreamlineIcon')!
+  const { components: registry, config } = getEnv()
+  const StreamlineIcon = registry.getComponentClass('StreamlineIcon')!
+  const skinTone = config.get('emoji-picker.skinTone') as SkinTone | undefined
   // A new function on every mount, because frimousse caches the data per function
   const [resolveEmojiData] = useState(() => () => loadEmojiData())
 
@@ -39,6 +42,7 @@ export function EmojiMenu({ onSelect }: { onSelect: (emoji: string) => void }) {
     <EmojiPicker.Root
       columns={COLUMNS}
       sticky={false}
+      skinTone={skinTone}
       resolveEmojiData={resolveEmojiData}
       onEmojiSelect={({ emoji }) => onSelect(emoji)}
     >

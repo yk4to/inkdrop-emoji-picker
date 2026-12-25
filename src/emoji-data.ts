@@ -27,6 +27,14 @@ export function getSupportedEmojis() {
   return (supported ??= filterSupported(source.emojis))
 }
 
+/** Skin tones are left out, so that the count doesn't depend on the current setting. */
+export function toBaseEmoji(value: string): string {
+  const found = getSupportedEmojis().find(
+    ({ skins }) => skins && Object.values(skins).includes(value)
+  )
+  return found?.emoji ?? value
+}
+
 function filterSupported(emojis: EmojiData['emojis']) {
   const canRender = createRenderCheck()
   const hasFlags = canRender('🇯🇵')

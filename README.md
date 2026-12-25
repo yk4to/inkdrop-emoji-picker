@@ -26,6 +26,14 @@ ipm install emoji-picker
 
 Requires Inkdrop v6.5.0 or later.
 
+## Settings
+
+Preferences -> Plugins -> emoji-picker -> Settings
+
+| Title     | Default | Description                                                                                        |
+| --------- | ------- | -------------------------------------------------------------------------------------------------- |
+| Skin Tone | `none`  | Skin tone of the emojis in the picker: `light`, `medium-light`, `medium`, `medium-dark` or `dark`. |
+
 ## Changelog
 
 ### 1.0.0
@@ -37,7 +45,7 @@ Requires Inkdrop v6.5.0 or later.
 - Keep comments and formatting in the front matter, and allow undoing the change
 - Disable the picker for notes that can't be edited
 - Fix an error when `emoji` is not a valid emoji
-- Remove the skin tone selector and the category tabs
+- Move the skin tone selector to the settings, and remove the category tabs
 
 ### 0.2.2
 

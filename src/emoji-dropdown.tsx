@@ -1,6 +1,7 @@
 import type { Note } from 'inkdrop-model'
 import { useId, useMemo, useRef, useState } from 'react'
 
+import { toBaseEmoji } from './emoji-data'
 import { EmojiMenu } from './emoji-menu'
 import { getEnv } from './env'
 import { countEmoji } from './frequent-emojis'
@@ -27,7 +28,7 @@ function applyEmoji(emoji: string | undefined) {
     return
   }
   view.dispatch({ changes })
-  if (emoji) countEmoji(emoji)
+  if (emoji) countEmoji(toBaseEmoji(emoji))
 }
 
 // StreamlineIcon comes from Inkdrop's component registry; it is not created in render.
