@@ -36,6 +36,10 @@ Preferences -> Plugins -> emoji-picker -> Settings
 
 ## Changelog
 
+### 1.0.1
+
+- Keep working when Inkdrop turns off Node.js in its windows
+
 ### 1.0.0
 
 - Support Inkdrop v6 and require v6.5.0 or later
