@@ -53,7 +53,6 @@ export default defineConfig({
   clean: true,
   outExtensions: () => ({ js: '.js' }),
   treeshake: true,
-  // frimousse reads it, and Inkdrop is going to turn off Node.js in its windows
   define: { 'process.env.NODE_ENV': '"production"' },
   plugins: [emojiData()],
   deps: {
